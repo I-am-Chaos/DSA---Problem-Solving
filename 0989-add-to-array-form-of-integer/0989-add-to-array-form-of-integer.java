@@ -1,26 +1,23 @@
+import java.util.*;
+/*optimal solution : no carry , just add the array digit to the k and get the last no. ,
+then push it on to the result array and remove the element from K */
+
 class Solution {
     public List<Integer> addToArrayForm(int[] num, int k) {
-        List<Integer> ans = new ArrayList<>();
-        int p = num.length -1 ;
-        int carry= 0; 
-        while ( p>=0|| k>0){
-            int numval=0;
-            if(p>=0){
-                numval=num[p];
+        List<Integer> res = new ArrayList<>();
+        int i = num.length - 1;
+        while (i >= 0 || k > 0) {
+            if (i >= 0) {
+                k += num[i];
+                i--;
             }
-            int d = k % 10 ;
-            int sum = numval + d + carry ;
-            int digit = sum % 10 ;
-            carry = sum / 10 ;
-            ans.add(digit);
-            p-- ; 
-            k /=10 ; // removing the elements from K
-
+            res.add(k % 10);
+            k /= 10;
         }
-        if ( carry >0 ){
-            ans.add(carry);
-        }
-        Collections.reverse(ans);
-        return ans ; 
+        Collections.reverse(res);
+        return res;
     }
 }
+
+
+
